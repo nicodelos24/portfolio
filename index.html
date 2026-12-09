@@ -140,7 +140,7 @@
   @keyframes ciclo{
     0%{opacity:0} 6%{opacity:1} 28%{opacity:1} 34%{opacity:0} 100%{opacity:0}
   }
-  .barra{position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.12); z-index:4}
+  .barra{position:relative; height:3px; border-radius:2px; margin-top:9px; background:rgba(255,255,255,.10); overflow:hidden}
   .barra i{
     display:block; height:100%; transform-origin:left; transform:scaleX(0);
     background:linear-gradient(90deg,var(--acento),var(--acento2));
@@ -256,8 +256,8 @@
             <img src="img/clases-2.jpg" alt="Clases: alumnas" loading="lazy">
             <img src="img/clases-3.jpg" alt="Clases: cobros" loading="lazy">
           </div>
-          <div class="barra"><i></i></div>
         </div>
+        <div class="barra"><i></i></div>
         <div class="app__cab"><span class="app__nom">Clases</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Alumnas, turnos y cobros de un estudio. Todo en una pantalla.</p>
         <a class="app__ir" href="https://xime-clases.appdedicada.workers.dev/" target="_blank" rel="noopener">
@@ -273,8 +273,8 @@
             <img src="img/ropa-2.jpg" alt="Ropa v2: pedidos" loading="lazy">
             <img src="img/ropa-3.jpg" alt="Ropa v2: inventario" loading="lazy">
           </div>
-          <div class="barra"><i></i></div>
         </div>
+        <div class="barra"><i></i></div>
         <div class="app__cab"><span class="app__nom">Ropa v2</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Inventario, pedidos y catálogo que se manda por WhatsApp.</p>
         <a class="app__ir" href="https://aplicacion-ropa.appdedicada.workers.dev/" target="_blank" rel="noopener">
@@ -290,8 +290,8 @@
             <img src="img/traza-2.jpg" alt="Traza: producción" loading="lazy">
             <img src="img/traza.jpg" alt="Traza: inicio" loading="lazy">
           </div>
-          <div class="barra"><i></i></div>
         </div>
+        <div class="barra"><i></i></div>
         <div class="app__cab"><span class="app__nom">Traza</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Compras y repartos, con historial de quién hizo qué.</p>
         <a class="app__ir" href="https://traza.nicodelos24.workers.dev/" target="_blank" rel="noopener">
