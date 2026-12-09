@@ -32,16 +32,36 @@
   header{min-height:92svh; display:flex; flex-direction:column; justify-content:center; gap:26px; padding:64px 0}
   .hero__grilla{display:grid; grid-template-columns:1fr; gap:34px; align-items:center}
   .hero__texto{display:flex; flex-direction:column; gap:24px}
-  .hero__vista{display:none}
+  /* mazo de teléfonos del hero */
+  .mazo{position:relative; height:400px}
+  .mazo a{
+    position:absolute; top:50%; width:min(210px,46%); aspect-ratio:390/844;
+    border-radius:24px; overflow:hidden; display:block; text-decoration:none;
+    border:1px solid #2e2e38; box-shadow:0 30px 60px -28px #000, inset 0 0 0 1px rgba(255,255,255,.03);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s;
+  }
+  .mazo a img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
+  .mazo a::after{content:""; position:absolute; inset:0; background:linear-gradient(175deg, rgba(10,10,12,.05), rgba(10,10,12,.92)); pointer-events:none}
+  .mazo a:nth-child(1){left:0;   transform:translateY(-50%) rotate(-7deg) scale(1);     z-index:6}
+  .mazo a:nth-child(2){left:19%; transform:translateY(-50%) rotate(-3deg) scale(.965); z-index:5}
+  .mazo a:nth-child(3){left:37%; transform:translateY(-50%) rotate(1.5deg) scale(.93); z-index:4}
+  .mazo a:nth-child(4){left:54%; transform:translateY(-50%) rotate(5deg) scale(.895);  z-index:3}
+  .mazo a:nth-child(5){left:70%; transform:translateY(-50%) rotate(9deg) scale(.86);   z-index:2}
+  .mazo a:nth-child(1)::after{opacity:.10}
+  .mazo a:nth-child(2)::after{opacity:.30}
+  .mazo a:nth-child(3)::after{opacity:.52}
+  .mazo a:nth-child(4)::after{opacity:.70}
+  .mazo a:nth-child(5)::after{opacity:.84}
+  .mazo a:hover, .mazo a:focus-visible{
+    transform:translateY(-53%) rotate(0deg) scale(1.04); z-index:9;
+    box-shadow:0 40px 80px -30px rgba(124,92,255,.55), inset 0 0 0 1px rgba(124,92,255,.35);
+    outline:none;
+  }
+  .mazo a:hover::after, .mazo a:focus-visible::after{opacity:0}
   @media (min-width:920px){
-    .hero__grilla{grid-template-columns:1.05fr .95fr; gap:20px}
-    .hero__vista{display:block; justify-self:end; width:300px; position:relative}
-    .hero__vista .fono{aspect-ratio:390/800; max-height:none; transform:rotate(-3deg)}
-    .hero__vista::after{
-      content:""; position:absolute; inset:8% -14% -12% -8%; z-index:-1; border-radius:50%;
-      background:radial-gradient(circle at 60% 50%, rgba(124,92,255,.30), transparent 68%);
-      filter:blur(34px);
-    }
+    .hero__grilla{grid-template-columns:1fr 1fr; gap:16px}
+    .mazo{height:520px}
+    .mazo a{width:min(230px,44%)}
   }
   .marca{display:flex; align-items:center; gap:12px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--tenue)}
   .marca svg{width:26px; height:26px}
@@ -107,23 +127,22 @@
     border-radius:26px; overflow:hidden; background:#000;
     border:1px solid #2b2b34; box-shadow:0 18px 40px -22px #000, inset 0 0 0 1px rgba(255,255,255,.04);
   }
-  .fono img{
-    position:absolute; top:0; left:0; width:100%; height:100%;
-    object-fit:cover; object-position:top center; display:block;
+  .frames{position:absolute; inset:0}
+  .frames img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center;
+    opacity:0; animation:ciclo 12s ease-in-out infinite;
   }
-  .fono__brillo{
-    position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(160deg,rgba(255,255,255,.10),transparent 32%);
-    mix-blend-mode:screen; opacity:.5;
+  .frames img:nth-child(1){animation-delay:0s}
+  .frames img:nth-child(2){animation-delay:4s}
+  .frames img:nth-child(3){animation-delay:8s}
+  @keyframes ciclo{0%{opacity:0} 3%{opacity:1} 29%{opacity:1} 33%{opacity:0} 100%{opacity:0}}
+  .barra{position:absolute; left:0; right:0; bottom:0; height:2px; background:rgba(255,255,255,.10); z-index:4}
+  .barra i{
+    display:block; height:100%; transform-origin:left; transform:scaleX(0);
+    background:linear-gradient(90deg,var(--acento),var(--acento2));
+    animation:avance 12s linear infinite;
   }
-  .vivo{
-    position:absolute; right:10px; bottom:10px; z-index:3;
-    display:flex; align-items:center; gap:6px; font-size:10.5px; letter-spacing:.04em;
-    color:#d9d9e2; background:rgba(10,10,12,.72); backdrop-filter:blur(8px);
-    padding:5px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.12);
-  }
-  .vivo i{width:6px; height:6px; border-radius:50%; background:#34d399; box-shadow:0 0 0 0 rgba(52,211,153,.7); animation:latido 2.4s infinite}
-  @keyframes latido{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  @keyframes avance{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 
   /* ---------- cómo trabajo ---------- */
   .como{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px}
@@ -142,9 +161,18 @@
   .pie__meta{font-size:12px; color:var(--tenue); margin-top:14px; display:flex; gap:16px; flex-wrap:wrap}
   .pie__meta a{color:var(--tenue); text-decoration:none; border-bottom:1px solid #33333c}
   .pie__meta a:hover{color:#cfcfd8}
+  @media (max-width:919px){
+    .mazo{display:flex; gap:12px; height:auto; overflow-x:auto; padding:4px 2px 12px; scroll-snap-type:x mandatory}
+    .mazo a{position:relative; top:auto; left:auto!important; transform:none!important; width:150px; flex:0 0 auto; scroll-snap-align:start; box-shadow:0 16px 34px -20px #000}
+    .mazo a::after{opacity:.10!important}
+    .hero__vista{margin:0 -22px; padding:0 22px}
+    h1{font-size:clamp(2rem,8.6vw,3rem)}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important; transition:none!important; scroll-behavior:auto}
     .app{opacity:1; transform:none}
+    .frames img:first-child{opacity:1}
+    .barra i{transform:scaleX(1)}
   }
 </style>
 </head>
@@ -166,7 +194,7 @@
     <div class="hero__grilla">
       <div class="hero__texto">
         <h1>Apps web que<br>funcionan en <span>el celular</span>.</h1>
-        <p class="bajada">Diseño y construyo sistemas chicos, rápidos y sin vueltas. Los tres de abajo están funcionando ahora.</p>
+        <p class="bajada">Diseño y construyo sistemas chicos, rápidos y sin vueltas. Los de la derecha están funcionando ahora: tocá uno.</p>
 
         <div class="chips">
           <span class="chip">Frontend</span>
@@ -188,9 +216,22 @@
       </div>
 
       <div class="hero__vista">
-        <div class="fono">
-          <img src="img/clases.jpg" alt="Pantalla de la app Clases">
-          <span class="fono__brillo"></span>
+        <div class="mazo">
+          <a href="https://xime-clases.appdedicada.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir Clases">
+            <img src="img/h-clases.jpg" alt="App Clases" loading="lazy">
+          </a>
+          <a href="https://aplicacion-ropa.appdedicada.workers.dev/?demo=1" target="_blank" rel="noopener" aria-label="Abrir Ropa v2">
+            <img src="img/h-ropa.jpg" alt="App Ropa v2" loading="lazy">
+          </a>
+          <a href="https://traza.nicodelos24.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir Traza">
+            <img src="img/h-traza.jpg" alt="App Traza" loading="lazy">
+          </a>
+          <a href="https://nicodelos24.github.io/aero-weather/" target="_blank" rel="noopener" aria-label="Abrir Aero Weather">
+            <img src="img/h-aero.jpg" alt="App Aero Weather" loading="lazy">
+          </a>
+          <a href="https://nicodelos24.github.io/lista-compra-aero/" target="_blank" rel="noopener" aria-label="Abrir Lista de compra">
+            <img src="img/h-compra.jpg" alt="App Lista de compra" loading="lazy">
+          </a>
         </div>
       </div>
     </div>
@@ -199,14 +240,18 @@
   <section id="proyectos">
     <div class="titulo">
       <h2>Tres, funcionando</h2>
-      <em>tocá y se mueven</em>
+      <em>mirá cómo se navegan</em>
     </div>
 
     <div class="fila">
       <article class="app">
         <div class="fono">
-          <img src="img/clases.jpg" alt="Pantalla de la app Clases: clases del día y cobros" loading="lazy">
-          <span class="fono__brillo"></span>
+          <div class="frames">
+            <img src="img/clases.jpg" alt="Clases: hoy" loading="lazy">
+            <img src="img/clases-2.jpg" alt="Clases: alumnas" loading="lazy">
+            <img src="img/clases-3.jpg" alt="Clases: cobros" loading="lazy">
+          </div>
+          <div class="barra"><i></i></div>
         </div>
         <div class="app__cab"><span class="app__nom">Clases</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Alumnas, turnos y cobros de un estudio. Todo en una pantalla.</p>
@@ -218,8 +263,12 @@
 
       <article class="app">
         <div class="fono">
-          <img src="img/ropa.jpg" alt="Pantalla de la app Ropa: pedidos e inventario" loading="lazy">
-          <span class="fono__brillo"></span>
+          <div class="frames">
+            <img src="img/ropa.jpg" alt="Ropa v2: inicio" loading="lazy">
+            <img src="img/ropa-2.jpg" alt="Ropa v2: pedidos" loading="lazy">
+            <img src="img/ropa-3.jpg" alt="Ropa v2: inventario" loading="lazy">
+          </div>
+          <div class="barra"><i></i></div>
         </div>
         <div class="app__cab"><span class="app__nom">Ropa v2</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Inventario, pedidos y catálogo que se manda por WhatsApp.</p>
@@ -231,8 +280,12 @@
 
       <article class="app">
         <div class="fono">
-          <img src="img/traza.jpg" alt="Pantalla de la app Traza: facturas, pedidos y ventas" loading="lazy">
-          <span class="fono__brillo"></span>
+          <div class="frames">
+            <img src="img/traza.jpg" alt="Traza: inicio" loading="lazy">
+            <img src="img/traza-2.jpg" alt="Traza: producción" loading="lazy">
+            <img src="img/traza.jpg" alt="Traza: inicio" loading="lazy">
+          </div>
+          <div class="barra"><i></i></div>
         </div>
         <div class="app__cab"><span class="app__nom">Traza</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Compras y repartos, con historial de quién hizo qué.</p>
