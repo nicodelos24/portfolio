@@ -70,7 +70,7 @@
 
   /* ---------- proyectos ---------- */
   section{padding:84px 0}
-  .titulo{display:flex; align-items:baseline; gap:14px; margin-bottom:34px}
+  .titulo{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:34px}
   .titulo h2{font-size:clamp(1.5rem,4vw,2.1rem); letter-spacing:-.02em; font-weight:750}
   .titulo em{font-style:normal; color:var(--tenue); font-size:14px}
   .fila{display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:26px}
@@ -86,6 +86,12 @@
   .app:hover{border-color:#3a3a46; box-shadow:0 24px 60px -30px rgba(124,92,255,.55)}
   .app__cab{display:flex; align-items:center; justify-content:space-between; gap:10px}
   .app__nom{font-size:15.5px; font-weight:700; letter-spacing:-.01em}
+  .real{
+    display:inline-flex; align-items:center; gap:6px; font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:#a9f5cf; background:rgba(52,211,153,.10);
+    border:1px solid rgba(52,211,153,.28); padding:4px 9px; border-radius:999px;
+  }
+  .real i{width:5px; height:5px; border-radius:50%; background:#34d399}
   .app__idea{font-size:13px; color:var(--tenue); line-height:1.4; min-height:2.6em}
   .app__ir{
     display:inline-flex; align-items:center; gap:6px; font-size:12.5px;
@@ -201,9 +207,8 @@
         <div class="fono">
           <img src="img/clases.jpg" alt="Pantalla de la app Clases: clases del día y cobros" loading="lazy">
           <span class="fono__brillo"></span>
-          <span class="vivo"><i></i>APP REAL</span>
         </div>
-        <div class="app__cab"><span class="app__nom">Clases</span></div>
+        <div class="app__cab"><span class="app__nom">Clases</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Alumnas, turnos y cobros de un estudio. Todo en una pantalla.</p>
         <a class="app__ir" href="https://xime-clases.appdedicada.workers.dev/" target="_blank" rel="noopener">
           Abrir
@@ -215,9 +220,8 @@
         <div class="fono">
           <img src="img/ropa.jpg" alt="Pantalla de la app Ropa: pedidos e inventario" loading="lazy">
           <span class="fono__brillo"></span>
-          <span class="vivo"><i></i>APP REAL</span>
         </div>
-        <div class="app__cab"><span class="app__nom">Ropa v2</span></div>
+        <div class="app__cab"><span class="app__nom">Ropa v2</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Inventario, pedidos y catálogo que se manda por WhatsApp.</p>
         <a class="app__ir" href="https://aplicacion-ropa.appdedicada.workers.dev/" target="_blank" rel="noopener">
           Abrir
@@ -229,9 +233,8 @@
         <div class="fono">
           <img src="img/traza.jpg" alt="Pantalla de la app Traza: facturas, pedidos y ventas" loading="lazy">
           <span class="fono__brillo"></span>
-          <span class="vivo"><i></i>APP REAL</span>
         </div>
-        <div class="app__cab"><span class="app__nom">Traza</span></div>
+        <div class="app__cab"><span class="app__nom">Traza</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Compras y repartos, con historial de quién hizo qué.</p>
         <a class="app__ir" href="https://traza.nicodelos24.workers.dev/" target="_blank" rel="noopener">
           Abrir
