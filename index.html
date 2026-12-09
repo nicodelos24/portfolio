@@ -79,9 +79,9 @@
     position:relative; border:1px solid var(--linea); border-radius:var(--radio);
     background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
     padding:22px 22px 20px; display:flex; flex-direction:column; gap:16px;
-    transition:transform .25s ease, border-color .25s, box-shadow .3s;
-    opacity:0; transform:translateY(18px);
+    transition:transform .25s ease, border-color .25s, box-shadow .3s, opacity .5s ease;
   }
+  .app.oculto{opacity:0; transform:translateY(18px)}
   .app.visible{opacity:1; transform:none}
   .app:hover{border-color:#3a3a46; box-shadow:0 24px 60px -30px rgba(124,92,255,.55)}
   .app__cab{display:flex; align-items:center; justify-content:space-between; gap:10px}
@@ -287,7 +287,13 @@
   const ver = new IntersectionObserver((es) => {
     es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ver.unobserve(e.target); } });
   }, { threshold: .12 });
-  document.querySelectorAll('.app').forEach((a, n) => { a.style.transitionDelay = (n * 90) + 'ms'; ver.observe(a); });
+  if ('IntersectionObserver' in window) {
+    document.querySelectorAll('.app').forEach((a, n) => {
+      a.classList.add('oculto');
+      a.style.transitionDelay = (n * 90) + 'ms';
+      ver.observe(a);
+    });
+  }
 </script>
 </body>
 </html>
