@@ -41,17 +41,18 @@
     transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s;
   }
   .mazo a img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
-  .mazo a::after{content:""; position:absolute; inset:0; background:linear-gradient(175deg, rgba(10,10,12,.05), rgba(10,10,12,.92)); pointer-events:none}
+  .mazo a::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(178deg, rgba(10,10,12,0) 0%, rgba(10,10,12,.18) 46%, rgba(10,10,12,.88) 100%)}
   .mazo a:nth-child(1){left:0;   transform:translateY(-50%) rotate(-7deg) scale(1);     z-index:6}
   .mazo a:nth-child(2){left:19%; transform:translateY(-50%) rotate(-3deg) scale(.965); z-index:5}
   .mazo a:nth-child(3){left:37%; transform:translateY(-50%) rotate(1.5deg) scale(.93); z-index:4}
   .mazo a:nth-child(4){left:54%; transform:translateY(-50%) rotate(5deg) scale(.895);  z-index:3}
   .mazo a:nth-child(5){left:70%; transform:translateY(-50%) rotate(9deg) scale(.86);   z-index:2}
-  .mazo a:nth-child(1)::after{opacity:.10}
-  .mazo a:nth-child(2)::after{opacity:.30}
-  .mazo a:nth-child(3)::after{opacity:.52}
-  .mazo a:nth-child(4)::after{opacity:.70}
-  .mazo a:nth-child(5)::after{opacity:.84}
+  .mazo a:nth-child(1)::after{opacity:.05; background:linear-gradient(178deg, rgba(10,10,12,0) 55%, rgba(10,10,12,.55) 100%)}
+  .mazo a:nth-child(2)::after{opacity:.55}
+  .mazo a:nth-child(3)::after{opacity:.70}
+  .mazo a:nth-child(4)::after{opacity:.80}
+  .mazo a:nth-child(5)::after{opacity:.88}
   .mazo a:hover, .mazo a:focus-visible{
     transform:translateY(-53%) rotate(0deg) scale(1.04); z-index:9;
     box-shadow:0 40px 80px -30px rgba(124,92,255,.55), inset 0 0 0 1px rgba(124,92,255,.35);
