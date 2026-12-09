@@ -30,6 +30,19 @@
 
   /* ---------- hero ---------- */
   header{min-height:92svh; display:flex; flex-direction:column; justify-content:center; gap:26px; padding:64px 0}
+  .hero__grilla{display:grid; grid-template-columns:1fr; gap:34px; align-items:center}
+  .hero__texto{display:flex; flex-direction:column; gap:24px}
+  .hero__vista{display:none}
+  @media (min-width:920px){
+    .hero__grilla{grid-template-columns:1.05fr .95fr; gap:20px}
+    .hero__vista{display:block; justify-self:end; width:300px; position:relative}
+    .hero__vista .fono{aspect-ratio:390/800; max-height:none; transform:rotate(-3deg)}
+    .hero__vista::after{
+      content:""; position:absolute; inset:8% -14% -12% -8%; z-index:-1; border-radius:50%;
+      background:radial-gradient(circle at 60% 50%, rgba(124,92,255,.30), transparent 68%);
+      filter:blur(34px);
+    }
+  }
   .marca{display:flex; align-items:center; gap:12px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--tenue)}
   .marca svg{width:26px; height:26px}
   h1{font-size:clamp(2.4rem,7.5vw,4.4rem); line-height:1.02; letter-spacing:-.03em; font-weight:800}
@@ -144,17 +157,19 @@
       Nicolás De Los Santos
     </div>
 
-    <h1>Apps web que<br>funcionan en <span>el celular</span>.</h1>
-    <p class="bajada">Diseño y construyo sistemas chicos, rápidos y sin vueltas. Los tres de abajo están funcionando ahora.</p>
+    <div class="hero__grilla">
+      <div class="hero__texto">
+        <h1>Apps web que<br>funcionan en <span>el celular</span>.</h1>
+        <p class="bajada">Diseño y construyo sistemas chicos, rápidos y sin vueltas. Los tres de abajo están funcionando ahora.</p>
 
-    <div class="chips">
-      <span class="chip">Frontend</span>
-      <span class="chip">Apps instalables</span>
-      <span class="chip">Datos en la nube</span>
-      <span class="chip">Pruebas en celular real</span>
-    </div>
+        <div class="chips">
+          <span class="chip">Frontend</span>
+          <span class="chip">Apps instalables</span>
+          <span class="chip">Datos en la nube</span>
+          <span class="chip">Pruebas en celular real</span>
+        </div>
 
-    <div class="acciones">
+        <div class="acciones">
       <a class="btn btn--fuerte" href="#proyectos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         Ver proyectos
@@ -162,7 +177,16 @@
       <a class="btn btn--fantasma" href="CV-NDLS.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3v5h5"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/></svg>
         Currículum
-      </a>
+        </a>
+        </div>
+      </div>
+
+      <div class="hero__vista">
+        <div class="fono">
+          <iframe src="https://xime-clases.appdedicada.workers.dev/" title="Clases, vista rápida" scrolling="no"></iframe>
+          <span class="fono__brillo"></span>
+        </div>
+      </div>
     </div>
   </header>
 
