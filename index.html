@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicolás De Los Santos · Apps web</title>
-<meta name="description" content="Desarrollo apps web que funcionan en el celular. Tres proyectos reales, funcionando.">
+<meta name="description" content="Desarrollo apps web que funcionan en el celular. Ocho proyectos reales, funcionando.">
 <style>
   :root{
     --bg:#0a0a0c; --bg2:#101014; --linea:#24242b;
@@ -31,6 +31,7 @@
   /* ---------- hero ---------- */
   header{min-height:92svh; display:flex; flex-direction:column; justify-content:center; gap:26px; padding:64px 0}
   .hero__grilla{display:grid; grid-template-columns:1fr; gap:34px; align-items:center}
+  .hero__grilla > *{min-width:0}
   .hero__texto{display:flex; flex-direction:column; gap:24px}
   /* mazo de teléfonos del hero */
   .mazo{position:relative; height:400px}
@@ -121,6 +122,8 @@
   }
   .app__ir:hover{background:rgba(255,255,255,.06); border-color:#3a3a46}
   .app__ir svg{width:13px; height:13px}
+  .app__ir--demo{color:#a9f5cf; border-color:rgba(52,211,153,.35); background:rgba(52,211,153,.06)}
+  .app__ir--demo:hover{background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.55)}
 
   /* teléfono con la app viva dentro */
   .fono{
@@ -244,7 +247,7 @@
 
   <section id="proyectos">
     <div class="titulo">
-      <h2>Tres, funcionando</h2>
+      <h2>Ocho, funcionando</h2>
       <em>mirá cómo se navegan</em>
     </div>
 
@@ -276,9 +279,13 @@
         </div>
         <div class="barra"><i></i></div>
         <div class="app__cab"><span class="app__nom">Ropa v2</span><span class="real"><i></i>Real</span></div>
-        <p class="app__idea">Inventario, pedidos y catálogo que se manda por WhatsApp.</p>
+        <p class="app__idea">Inventario, pedidos y catálogo que se manda por WhatsApp. Probala sin cuenta con datos de ejemplo.</p>
         <a class="app__ir" href="https://ropa.appdedicada.workers.dev/" target="_blank" rel="noopener">
           Abrir
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="app__ir app__ir--demo" href="https://ropa.appdedicada.workers.dev/?demo=1" target="_blank" rel="noopener">
+          Probar sin cuenta
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
       </article>
@@ -295,6 +302,80 @@
         <div class="app__cab"><span class="app__nom">Traza</span><span class="real"><i></i>Real</span></div>
         <p class="app__idea">Compras y repartos, con historial de quién hizo qué.</p>
         <a class="app__ir" href="https://traza.nicodelos24.workers.dev/" target="_blank" rel="noopener">
+          Abrir
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="app">
+        <div class="fono">
+          <div class="frames">
+            <img src="img/h-aire.jpg" alt="Aire: registro del día" loading="lazy">
+            <img src="img/aire-2.jpg" alt="Aire: punto de partida" loading="lazy">
+          </div>
+        </div>
+        <div class="barra"><i></i></div>
+        <div class="app__cab"><span class="app__nom">Aire</span><span class="real"><i></i>Real</span></div>
+        <p class="app__idea">Dejar de fumar, un momento a la vez: contador, pausa y respiración 4-7-8. Se usa sin cuenta.</p>
+        <a class="app__ir" href="https://nicodelos24.github.io/aire/" target="_blank" rel="noopener">
+          Abrir
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="app">
+        <div class="fono">
+          <div class="frames">
+            <img src="img/h-aero.jpg" alt="Aire · Clima: hoy" loading="lazy">
+          </div>
+        </div>
+        <div class="app__cab"><span class="app__nom">Aire · Clima</span><span class="real"><i></i>Real</span></div>
+        <p class="app__idea">El clima en una sola pantalla, con estética Frutiger Aero. Se usa sin cuenta.</p>
+        <a class="app__ir" href="https://nicodelos24.github.io/aero-weather/" target="_blank" rel="noopener">
+          Abrir
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="app">
+        <div class="fono">
+          <div class="frames">
+            <img src="img/h-compra.jpg" alt="Lista de compra · Aero" loading="lazy">
+          </div>
+        </div>
+        <div class="app__cab"><span class="app__nom">Lista de compra · Aero</span><span class="real"><i></i>Real</span></div>
+        <p class="app__idea">La lista del súper de siempre, con estética Frutiger Aero. Se usa sin cuenta.</p>
+        <a class="app__ir" href="https://nicodelos24.github.io/lista-compra-aero/" target="_blank" rel="noopener">
+          Abrir
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="app">
+        <div class="fono">
+          <div class="frames">
+            <img src="img/h-lista.jpg" alt="La lista: tu lista" loading="lazy">
+            <img src="img/lista-2.jpg" alt="La lista: explorar productos" loading="lazy">
+          </div>
+        </div>
+        <div class="barra"><i></i></div>
+        <div class="app__cab"><span class="app__nom">La lista</span><span class="real"><i></i>Real</span></div>
+        <p class="app__idea">Comprar con claridad: tu lista y precios de referencia en un lugar. Se usa sin cuenta.</p>
+        <a class="app__ir" href="https://nicodelos24.github.io/lista-compras/" target="_blank" rel="noopener">
+          Abrir
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="app">
+        <div class="fono">
+          <div class="frames">
+            <img src="img/h-string.jpg" alt="String: explorador de escalas" loading="lazy">
+          </div>
+        </div>
+        <div class="app__cab"><span class="app__nom">String</span><span class="real"><i></i>Real</span></div>
+        <p class="app__idea">Explorador de escalas para guitarra y bajo, con mástil interactivo. Se usa sin cuenta.</p>
+        <a class="app__ir" href="https://nicodelos24.github.io/String/" target="_blank" rel="noopener">
           Abrir
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
