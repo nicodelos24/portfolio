@@ -170,6 +170,9 @@
   .pie__meta a{color:var(--tenue); text-decoration:none; border-bottom:1px solid #33333c}
   .pie__meta a:hover{color:#cfcfd8}
   @media (max-width:919px){
+    .mazo{display:flex; gap:12px; height:auto; overflow-x:auto; padding:4px 2px 12px; scroll-snap-type:x mandatory}
+    .mazo a{position:relative; top:auto; left:auto!important; transform:none!important; width:150px; flex:0 0 auto; scroll-snap-align:start; box-shadow:0 16px 34px -20px #000}
+    .mazo a::after{opacity:.10!important}
     .hero__vista{margin:0 -22px; padding:0 22px}
     h1{font-size:clamp(2rem,8.6vw,3rem)}
   }
@@ -179,32 +182,6 @@
     .frames img:first-child{opacity:1}
     .barra i{transform:scaleX(1)}
   }
-
-  /* abanico */
-  .mazo{display:block!important;position:relative;height:430px;overflow:visible!important;touch-action:pan-y;user-select:none;cursor:grab}
-  .mazo a{position:absolute!important;top:24px!important;left:50%!important;width:var(--w)!important;margin-left:calc(var(--w)/-2);transform-origin:50% 90%;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-  .mazo.arrastra a{transition:none}
-  .mazo a::after{opacity:.6!important}
-  .mazo a.sel::after{opacity:0!important}
-  .mazo a.sel{box-shadow:0 34px 70px -28px rgba(124,92,255,.6)}
-  .mazo a:focus-visible{outline:2px solid var(--acento2)}
-  .mazo img{-webkit-user-drag:none}
-  @media(min-width:920px){.mazo{height:540px}}
-  /* primer plano */
-  .fila.foco{display:block}
-  .foco .app{display:none;background:var(--escena);border-radius:var(--radio);padding:24px 18px;opacity:1;transform:none}
-  .foco .app.sel{display:grid;gap:10px 40px;justify-items:center;text-align:center}
-  .foco .fono{width:250px;max-width:68vw;position:relative}
-  .foco .fono video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit;z-index:3}
-  .foco .app__nom{font-size:2rem}
-  .foco .app__idea{color:var(--texto);min-height:0}
-  .nota{font-size:.82rem;color:#c8c8d2}
-  .elegir{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-  .elegir button{font:inherit;color:var(--texto);background:var(--bg2);border:1px solid var(--linea);border-radius:14px;padding:12px;cursor:pointer}
-  .elegir button[aria-pressed=true]{background:var(--escena);border-color:var(--acento2)}
-  @media(min-width:760px){.elegir{grid-template-columns:repeat(4,1fr)}
-    .foco .app.sel{grid-template-columns:auto minmax(0,380px);justify-content:center;justify-items:start;text-align:left;align-content:center;padding:40px}
-    .foco .app>.fono{grid-row:1/span 6}}
 </style>
 </head>
 <body>
@@ -271,7 +248,7 @@
   <section id="proyectos">
     <div class="titulo">
       <h2>Ocho, funcionando</h2>
-      <em>elegí una para verla de cerca</em>
+      <em>mirá cómo se navegan</em>
     </div>
 
     <div class="fila">
@@ -448,70 +425,17 @@
 </div>
 
 <script>
-(()=>{
-  const quieto=matchMedia('(prefers-reduced-motion:reduce)');
-  // Abanico: "arriba" es la carta elegida; "centro", la que ocupa el medio (decimal al arrastrar)
-  const mazo=document.querySelector('.mazo'), cartas=[...mazo.children], fin=cartas.length-1;
-  let arriba=2, centro=2, w=0, paso=0, x0=null, c0=0, movio=false;
-  const lim=n=>Math.max(0,Math.min(fin,n));
-  const posX=d=>Math.sign(d)*(Math.min(Math.abs(d),2)+Math.max(0,Math.abs(d)-2)*.25)*paso;
-  function pintar(){
-    cartas.forEach((c,i)=>{
-      const d=i-arriba, n=Math.abs(d);
-      c.style.transform=`translate(${posX(i-centro)}px,${n*22}px) rotate(${d*4.5}deg) scale(${1-n*.075})`;
-      c.style.zIndex=10-Math.round(n); c.classList.toggle('sel',n<.5);
+  // aparición suave
+  const ver = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ver.unobserve(e.target); } });
+  }, { threshold: .12 });
+  if ('IntersectionObserver' in window) {
+    document.querySelectorAll('.app').forEach((a, n) => {
+      a.classList.add('oculto');
+      a.style.transitionDelay = (n * 90) + 'ms';
+      ver.observe(a);
     });
   }
-  function medir(){w=Math.min(230,mazo.clientWidth*.48);paso=(mazo.clientWidth-w)/4.7;mazo.style.setProperty('--w',w+'px');pintar()}
-  const ir=i=>{arriba=centro=lim(i);pintar()};
-  // Con el mouse se elige por zonas, así las cartas no se escapan del puntero
-  const bajo=x=>{const r=mazo.getBoundingClientRect(), dx=x-r.left-r.width/2;
-    return cartas.reduce((m,_,i)=>Math.abs(dx-posX(i-centro))<Math.abs(dx-posX(m-centro))?i:m,0)};
-  mazo.addEventListener('pointerdown',e=>{x0=e.clientX;c0=centro;movio=false});
-  mazo.addEventListener('pointermove',e=>{
-    if(x0!==null){
-      const dx=e.clientX-x0;
-      if(!movio&&Math.abs(dx)>8){movio=true;mazo.classList.add('arrastra');mazo.setPointerCapture(e.pointerId)}
-      if(movio){arriba=centro=lim(c0-dx/(w*.45));pintar()}
-    }else if(e.pointerType==='mouse'){const i=bajo(e.clientX);if(i!==arriba){arriba=i;pintar()}}
-  });
-  const soltar=()=>{x0=null;mazo.classList.remove('arrastra');if(movio)ir(Math.round(centro))};
-  mazo.addEventListener('pointerup',soltar); mazo.addEventListener('pointercancel',soltar);
-  let tipo='mouse', eraArriba=true;
-  cartas.forEach((c,i)=>{
-    c.draggable=false;
-    c.addEventListener('pointerdown',e=>{tipo=e.pointerType;eraArriba=Math.round(arriba)===i});
-    c.addEventListener('focus',()=>{if(c.matches(':focus-visible'))ir(i)});
-    c.addEventListener('click',e=>{if(movio||(tipo!=='mouse'&&!eraArriba&&e.detail)){e.preventDefault();if(!movio)ir(i)}});
-  });
-  mazo.addEventListener('keydown',e=>{
-    const s={ArrowLeft:-1,ArrowRight:1}[e.key];
-    if(s){e.preventDefault();ir(Math.round(arriba)+s);cartas[arriba].focus()}
-  });
-  addEventListener('resize',medir); medir();
-
-  // Primer plano: reutiliza las fichas publicadas (textos y enlaces)
-  const fila=document.querySelector('#proyectos .fila'), apps=[...fila.querySelectorAll('.app')];
-  const escenas=['#183e39','#292d41','#253446','#25403a','#1c4554','#164851','#3b4231','#4a3b2d'];
-  const videos=['video/clases.mp4','video/ropa.mp4'];
-  const nav=document.createElement('div'); nav.className='elegir'; fila.classList.add('foco'); fila.after(nav);
-  const notas=apps.map(a=>{const p=document.createElement('p');p.className='nota';a.append(p);return p});
-  function elegir(n){
-    apps.forEach((a,i)=>{
-      a.classList.toggle('sel',i===n); nav.children[i].setAttribute('aria-pressed',i===n);
-      a.querySelector('video')?.remove();
-      notas[i].textContent=a.querySelectorAll('.frames img').length>1?'Captura animada de la app.':'Captura de la app.';
-    });
-    nav.style.setProperty('--escena',escenas[n]); apps[n].style.setProperty('--escena',escenas[n]);
-    if(videos[n]&&!quieto.matches){
-      const v=Object.assign(document.createElement('video'),{src:videos[n],muted:true,loop:true,autoplay:true,playsInline:true});
-      v.onplaying=()=>notas[n].textContent='Video real de la app en uso.';
-      v.onerror=()=>v.remove(); apps[n].querySelector('.fono').append(v);
-    }
-  }
-  apps.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a.querySelector('.app__nom').textContent;b.onclick=()=>elegir(i);nav.append(b)});
-  elegir(0);
-})();
 </script>
 </body>
 </html>
