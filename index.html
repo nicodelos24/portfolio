@@ -425,6 +425,20 @@
 </div>
 
 <script>
+  const cartas = [...document.querySelectorAll('.mazo a')];
+  const capa = (i, centro) => 10 - Math.abs(i - centro);
+  function ordenarMazo(centro) {
+    cartas.forEach((carta, i) => {
+      carta.style.zIndex = centro < 0 ? '' : capa(i, centro);
+    });
+  }
+  cartas.forEach((carta, i) => {
+    carta.addEventListener('mouseenter', () => ordenarMazo(i));
+    carta.addEventListener('mouseleave', () => ordenarMazo(cartas.findIndex(c => c.matches(':focus-visible'))));
+    carta.addEventListener('focus', () => ordenarMazo(i));
+    carta.addEventListener('blur', () => ordenarMazo(cartas.findIndex(c => c.matches(':hover'))));
+  });
+
   // aparición suave
   const ver = new IntersectionObserver((es) => {
     es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ver.unobserve(e.target); } });
